@@ -22,12 +22,18 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+/**
+ * 运动记录服务实现类
+ */
 @Service
 public class ExerciseServiceImpl implements ExerciseService {
 
     @Autowired
     private ExerciseRecordMapper exerciseRecordMapper;
 
+    /**
+     * 新增运动打卡记录，将DTO转为实体后插入数据库
+     */
     @Override
     public Result<Void> addRecord(ExerciseRecordDTO dto) {
         ExerciseRecord record = new ExerciseRecord();
@@ -36,6 +42,10 @@ public class ExerciseServiceImpl implements ExerciseService {
         return Result.success();
     }
 
+    /**
+     * 分页查询运动记录，支持按运动类型筛选
+     * 按日期降序、时长降序排列，返回记录列表及分页信息
+     */
     @Override
     public Result<Map<String, Object>> getRecords(Long userId, Integer page, Integer size, String type) {
         Page<ExerciseRecord> pageParam = new Page<>(page, size);
@@ -62,6 +72,9 @@ public class ExerciseServiceImpl implements ExerciseService {
         return Result.success(result);
     }
 
+    /**
+     * 获取本周运动统计（周一到周日）
+     */
     @Override
     public Result<StatsVO> getWeekStats(Long userId) {
         LocalDate today = LocalDate.now();
@@ -71,6 +84,9 @@ public class ExerciseServiceImpl implements ExerciseService {
         return Result.success(stats);
     }
 
+    /**
+     * 获取本月运动统计（月初到月末）
+     */
     @Override
     public Result<StatsVO> getMonthStats(Long userId) {
         YearMonth currentMonth = YearMonth.now();
@@ -80,12 +96,18 @@ public class ExerciseServiceImpl implements ExerciseService {
         return Result.success(stats);
     }
 
+    /**
+     * 获取全部运动统计
+     */
     @Override
     public Result<StatsVO> getTotalStats(Long userId) {
         StatsVO stats = exerciseRecordMapper.selectTotalStats(userId);
         return Result.success(stats);
     }
 
+    /**
+     * 获取指定年月有运动记录的日期列表，格式化为yyyy-MM-dd字符串
+     */
     @Override
     public Result<List<String>> getCalendarDates(Long userId, int year, int month) {
         List<LocalDate> dates = exerciseRecordMapper.selectCalendarDates(userId, year, month);
@@ -96,6 +118,9 @@ public class ExerciseServiceImpl implements ExerciseService {
         return Result.success(dateStrings);
     }
 
+    /**
+     * 查询某一天的所有运动记录，按创建时间降序排列
+     */
     @Override
     public Result<List<ExerciseRecordVO>> getRecordsByDate(Long userId, String date) {
         LocalDate localDate = LocalDate.parse(date);
@@ -112,12 +137,18 @@ public class ExerciseServiceImpl implements ExerciseService {
         return Result.success(voList);
     }
 
+    /**
+     * 根据ID删除运动记录
+     */
     @Override
     public Result<Void> deleteRecord(Long id) {
         exerciseRecordMapper.deleteById(id);
         return Result.success();
     }
 
+    /**
+     * 更新运动记录，仅更新非空字段（部分更新策略）
+     */
     @Override
     public Result<Void> updateRecord(Long id, ExerciseRecordDTO dto) {
         ExerciseRecord record = exerciseRecordMapper.selectById(id);
