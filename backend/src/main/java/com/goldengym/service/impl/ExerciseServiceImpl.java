@@ -44,7 +44,8 @@ public class ExerciseServiceImpl implements ExerciseService {
         if (StringUtils.hasText(type)) {
             wrapper.eq(ExerciseRecord::getType, type);
         }
-        wrapper.orderByDesc(ExerciseRecord::getDate);
+        wrapper.orderByDesc(ExerciseRecord::getDate)
+                .orderByDesc(ExerciseRecord::getDuration);
         exerciseRecordMapper.selectPage(pageParam, wrapper);
 
         List<ExerciseRecordVO> voList = pageParam.getRecords().stream().map(r -> {
