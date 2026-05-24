@@ -175,8 +175,17 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--text-muted) !important;
 }
 
-.el-select .el-input__wrapper {
-  background: var(--bg-secondary) !important;
+.el-select .el-input__wrapper,
+.el-select .el-select__wrapper {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-color: var(--border-medium) !important;
+}
+
+.el-select .el-select__wrapper:hover,
+.el-select .el-select__wrapper.is-focused {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 2px var(--accent-glow) !important;
 }
 
 .el-select-dropdown {
