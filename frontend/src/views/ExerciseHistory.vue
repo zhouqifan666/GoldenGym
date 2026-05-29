@@ -20,11 +20,17 @@
     <section class="records-section animate-in" style="animation-delay: 0.35s">
       <div class="section-header">
         <h2 class="section-title">运动记录</h2>
-        <el-select v-model="filterType" placeholder="全部类型" clearable style="width: 140px" @change="loadRecords">
-          <el-option label="有氧运动" value="有氧运动" />
-          <el-option label="力量训练" value="力量训练" />
-          <el-option label="功能性训练" value="功能性训练" />
-        </el-select>
+        <div class="filter-group">
+          <el-select v-model="filterPeriod" placeholder="全部周期" clearable style="width: 120px" @change="loadRecords">
+            <el-option label="每周" value="week" />
+            <el-option label="每月" value="month" />
+          </el-select>
+          <el-select v-model="filterType" placeholder="全部类型" clearable style="width: 140px" @change="loadRecords">
+            <el-option label="有氧运动" value="有氧运动" />
+            <el-option label="力量训练" value="力量训练" />
+            <el-option label="功能性训练" value="功能性训练" />
+          </el-select>
+        </div>
       </div>
 
       <div v-if="records.length === 0" class="empty-state">
@@ -107,6 +113,7 @@ const page = ref(1)
 const pageSize = 10
 const total = ref(0)
 const filterType = ref('')
+const filterPeriod = ref('')
 const hasMore = ref(false)
 const loadingMore = ref(false)
 const sentinelRef = ref(null)
@@ -173,7 +180,8 @@ async function loadMore() {
       userId: store.userId,
       page: page.value,
       size: pageSize,
-      type: filterType.value || undefined
+      type: filterType.value || undefined,
+      period: filterPeriod.value || undefined
     })
     records.value.push(...res.data.records)
     total.value = res.data.total
@@ -205,7 +213,8 @@ async function loadRecords() {
       userId: store.userId,
       page: 1,
       size: pageSize,
-      type: filterType.value || undefined
+      type: filterType.value || undefined,
+      period: filterPeriod.value || undefined
     })
     records.value = res.data.records
     total.value = res.data.total
@@ -322,6 +331,11 @@ onUnmounted(() => {
   font-weight: 700;
   color: var(--text-primary);
   letter-spacing: -0.3px;
+}
+
+.filter-group {
+  display: flex;
+  gap: 10px;
 }
 
 .empty-state {

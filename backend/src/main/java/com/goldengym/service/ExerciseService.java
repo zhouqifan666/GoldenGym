@@ -14,8 +14,8 @@ import java.util.Map;
 public interface ExerciseService {
     /** 新增运动打卡记录 */
     Result<Void> addRecord(ExerciseRecordDTO dto);
-    /** 分页查询运动记录，支持按类型筛选 */
-    Result<Map<String, Object>> getRecords(Long userId, Integer page, Integer size, String type);
+    /** 分页查询运动记录，支持按类型和周期筛选 */
+    Result<Map<String, Object>> getRecords(Long userId, Integer page, Integer size, String type, String period);
     /** 获取本周运动统计 */
     Result<StatsVO> getWeekStats(Long userId);
     /** 获取本月运动统计 */

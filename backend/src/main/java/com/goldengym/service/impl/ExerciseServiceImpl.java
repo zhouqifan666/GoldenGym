@@ -43,16 +43,30 @@ public class ExerciseServiceImpl implements ExerciseService {
     }
 
     /**
-     * 分页查询运动记录，支持按运动类型筛选
+     * 分页查询运动记录，支持按运动类型和周期筛选
+     * 周期筛选：week=本周（周一到周日），month=本月
      * 按日期降序、时长降序排列，返回记录列表及分页信息
      */
     @Override
-    public Result<Map<String, Object>> getRecords(Long userId, Integer page, Integer size, String type) {
+    public Result<Map<String, Object>> getRecords(Long userId, Integer page, Integer size, String type, String period) {
         Page<ExerciseRecord> pageParam = new Page<>(page, size);
         LambdaQueryWrapper<ExerciseRecord> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(ExerciseRecord::getUserId, userId);
         if (StringUtils.hasText(type)) {
             wrapper.eq(ExerciseRecord::getType, type);
+        }
+        if ("week".equals(period)) {
+            LocalDate today = LocalDate.now();
+            LocalDate startOfWeek = today.with(DayOfWeek.MONDAY);
+            LocalDate endOfWeek = today.with(DayOfWeek.SUNDAY);
+            wrapper.ge(ExerciseRecord::getDate, startOfWeek);
+            wrapper.le(ExerciseRecord::getDate, endOfWeek);
+        } else if ("month".equals(period)) {
+            YearMonth currentMonth = YearMonth.now();
+            LocalDate startOfMonth = currentMonth.atDay(1);
+            LocalDate endOfMonth = currentMonth.atEndOfMonth();
+            wrapper.ge(ExerciseRecord::getDate, startOfMonth);
+            wrapper.le(ExerciseRecord::getDate, endOfMonth);
         }
         wrapper.orderByDesc(ExerciseRecord::getDate)
                 .orderByDesc(ExerciseRecord::getDuration);

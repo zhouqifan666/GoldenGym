@@ -28,14 +28,15 @@ public class ExerciseController {
         return exerciseService.addRecord(dto);
     }
 
-    /** 分页查询运动记录，支持按运动类型筛选 */
+    /** 分页查询运动记录，支持按运动类型和周期筛选 */
     @GetMapping("/records")
     public Result<Map<String, Object>> getRecords(
             @RequestParam Long userId,
             @RequestParam(defaultValue = "1") Integer page,
             @RequestParam(defaultValue = "10") Integer size,
-            @RequestParam(required = false) String type) {
-        return exerciseService.getRecords(userId, page, size, type);
+            @RequestParam(required = false) String type,
+            @RequestParam(required = false) String period) {
+        return exerciseService.getRecords(userId, page, size, type, period);
     }
 
     /** 删除运动记录 */
