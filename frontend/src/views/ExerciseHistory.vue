@@ -223,7 +223,7 @@ async function handleDelete(id) {
       cancelButtonText: '取消',
       type: 'warning'
     })
-    await deleteRecord(id)
+    await deleteRecord(id, store.userId)
     ElMessage.success('删除成功')
     loadRecords()
     loadStats()

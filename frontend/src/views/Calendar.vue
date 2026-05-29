@@ -131,7 +131,8 @@ const calendarDays = computed(() => {
   for (let i = startWeekday - 1; i > 0; i--) {
     const d = prevMonthLast.getDate() - i + 1
     const dateStr = `${prevYear}-${String(prevMonth).padStart(2, '0')}-${String(d).padStart(2, '0')}`
-    days.push({ day: d, otherMonth: true, isToday: false, hasRecord: recordDates.value.includes(dateStr), isWeekend: false, dateStr })
+    const dayOfWeek = new Date(prevYear, prevMonth - 1, d).getDay()
+    days.push({ day: d, otherMonth: true, isToday: false, hasRecord: recordDates.value.includes(dateStr), isWeekend: dayOfWeek === 0 || dayOfWeek === 6, dateStr })
   }
 
   const todayStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`
@@ -156,7 +157,8 @@ const calendarDays = computed(() => {
   const remaining = 42 - days.length
   for (let d = 1; d <= remaining; d++) {
     const dateStr = `${nextYear}-${String(nextMonth).padStart(2, '0')}-${String(d).padStart(2, '0')}`
-    days.push({ day: d, otherMonth: true, isToday: false, hasRecord: recordDates.value.includes(dateStr), isWeekend: false, dateStr })
+    const dayOfWeek = new Date(nextYear, nextMonth - 1, d).getDay()
+    days.push({ day: d, otherMonth: true, isToday: false, hasRecord: recordDates.value.includes(dateStr), isWeekend: dayOfWeek === 0 || dayOfWeek === 6, dateStr })
   }
 
   return days

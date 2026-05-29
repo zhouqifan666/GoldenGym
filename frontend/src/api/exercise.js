@@ -8,8 +8,8 @@ export function getRecords(params) {
   return request.get('/exercise/records', { params })
 }
 
-export function deleteRecord(id) {
-  return request.delete(`/exercise/record/${id}`)
+export function deleteRecord(id, userId) {
+  return request.delete(`/exercise/record/${id}`, { params: { userId } })
 }
 
 export function updateRecord(id, data) {

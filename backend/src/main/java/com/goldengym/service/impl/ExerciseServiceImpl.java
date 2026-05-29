@@ -138,10 +138,17 @@ public class ExerciseServiceImpl implements ExerciseService {
     }
 
     /**
-     * 根据ID删除运动记录
+     * 根据ID删除运动记录，需校验记录归属
      */
     @Override
-    public Result<Void> deleteRecord(Long id) {
+    public Result<Void> deleteRecord(Long id, Long userId) {
+        ExerciseRecord record = exerciseRecordMapper.selectById(id);
+        if (record == null) {
+            return Result.fail("记录不存在");
+        }
+        if (!userId.equals(record.getUserId())) {
+            return Result.fail(403, "无权删除此记录");
+        }
         exerciseRecordMapper.deleteById(id);
         return Result.success();
     }
@@ -154,6 +161,9 @@ public class ExerciseServiceImpl implements ExerciseService {
         ExerciseRecord record = exerciseRecordMapper.selectById(id);
         if (record == null) {
             return Result.fail("记录不存在");
+        }
+        if (dto.getUserId() != null && !dto.getUserId().equals(record.getUserId())) {
+            return Result.fail(403, "无权修改此记录");
         }
         if (dto.getType() != null) record.setType(dto.getType());
         if (dto.getDate() != null) record.setDate(dto.getDate());

@@ -32,7 +32,7 @@ public interface ExerciseRecordMapper extends BaseMapper<ExerciseRecord> {
     /**
      * 统计用户全部运动数据（次数、总时长、总卡路里）
      */
-    @Select("SELECT COUNT(*) as count, IFNULL(SUM(duration),0) as totalDuration, IFNULL(SUM(calories),0) as totalCalories " +
+    @Select("SELECT COUNT(*) as count, COUNT(DISTINCT date) as days, IFNULL(SUM(duration),0) as totalDuration, IFNULL(SUM(calories),0) as totalCalories " +
             "FROM exercise_record WHERE user_id = #{userId}")
     StatsVO selectTotalStats(@Param("userId") Long userId);
 }

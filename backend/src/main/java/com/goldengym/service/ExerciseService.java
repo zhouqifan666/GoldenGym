@@ -27,7 +27,7 @@ public interface ExerciseService {
     /** 获取某一天的详细运动记录 */
     Result<List<ExerciseRecordVO>> getRecordsByDate(Long userId, String date);
     /** 删除运动记录 */
-    Result<Void> deleteRecord(Long id);
+    Result<Void> deleteRecord(Long id, Long userId);
     /** 更新运动记录 */
     Result<Void> updateRecord(Long id, ExerciseRecordDTO dto);
 }

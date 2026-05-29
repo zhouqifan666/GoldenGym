@@ -40,13 +40,13 @@ public class ExerciseController {
 
     /** 删除运动记录 */
     @DeleteMapping("/record/{id}")
-    public Result<Void> deleteRecord(@PathVariable Long id) {
-        return exerciseService.deleteRecord(id);
+    public Result<Void> deleteRecord(@PathVariable Long id, @RequestParam Long userId) {
+        return exerciseService.deleteRecord(id, userId);
     }
 
-    /** 更新运动记录 */
+    /** 更新运动记录（支持部分更新，仅传需要修改的字段即可） */
     @PutMapping("/record/{id}")
-    public Result<Void> updateRecord(@PathVariable Long id, @Valid @RequestBody ExerciseRecordDTO dto) {
+    public Result<Void> updateRecord(@PathVariable Long id, @RequestBody ExerciseRecordDTO dto) {
         return exerciseService.updateRecord(id, dto);
     }
 
