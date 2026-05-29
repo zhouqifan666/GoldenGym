@@ -28,6 +28,10 @@ export function getTotalStats(userId) {
   return request.get('/exercise/stats/total', { params: { userId } })
 }
 
+export function getFilteredStats(params) {
+  return request.get('/exercise/stats/filtered', { params })
+}
+
 export function getCalendarDates(year, month, userId) {
   return request.get(`/exercise/calendar/${year}/${month}`, { params: { userId } })
 }

@@ -69,6 +69,15 @@ public class ExerciseController {
         return exerciseService.getTotalStats(userId);
     }
 
+    /** 按类型和周期筛选统计运动数据 */
+    @GetMapping("/stats/filtered")
+    public Result<StatsVO> getFilteredStats(
+            @RequestParam Long userId,
+            @RequestParam(required = false) String type,
+            @RequestParam(required = false) String period) {
+        return exerciseService.getFilteredStats(userId, type, period);
+    }
+
     /** 获取指定年月有运动记录的日期列表，用于日历打点 */
     @GetMapping("/calendar/{year}/{month}")
     public Result<List<String>> getCalendarDates(

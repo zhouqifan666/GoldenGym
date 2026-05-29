@@ -21,11 +21,11 @@
       <div class="section-header">
         <h2 class="section-title">运动记录</h2>
         <div class="filter-group">
-          <el-select v-model="filterPeriod" placeholder="全部周期" clearable style="width: 120px" @change="loadRecords">
+          <el-select v-model="filterPeriod" placeholder="全部周期" clearable style="width: 120px" @change="onFilterChange">
             <el-option label="每周" value="week" />
             <el-option label="每月" value="month" />
           </el-select>
-          <el-select v-model="filterType" placeholder="全部类型" clearable style="width: 140px" @change="loadRecords">
+          <el-select v-model="filterType" placeholder="全部类型" clearable style="width: 140px" @change="onFilterChange">
             <el-option label="有氧运动" value="有氧运动" />
             <el-option label="力量训练" value="力量训练" />
             <el-option label="功能性训练" value="功能性训练" />
@@ -100,13 +100,15 @@
 
 <script setup>
 import { ref, reactive, computed, onMounted, onUnmounted, nextTick } from 'vue'
-import { getRecords, getTotalStats, deleteRecord, updateRecord } from '../api/exercise'
+import { useRoute } from 'vue-router'
+import { getRecords, getTotalStats, getFilteredStats, deleteRecord, updateRecord } from '../api/exercise'
 import { useExerciseStore } from '../stores/exercise'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import StatCard from '../components/StatCard.vue'
 import ExerciseCard from '../components/ExerciseCard.vue'
 
 const store = useExerciseStore()
+const route = useRoute()
 const totalStats = ref({ count: 0, totalDuration: 0, totalCalories: 0 })
 const records = ref([])
 const page = ref(1)
@@ -138,23 +140,29 @@ const editRules = {
   duration: [{ required: true, message: '请输入运动时长', trigger: 'blur' }]
 }
 
+const periodLabel = computed(() => {
+  if (filterPeriod.value === 'week') return '本周'
+  if (filterPeriod.value === 'month') return '本月'
+  return '总'
+})
+
 const statCards = computed(() => [
   {
-    title: '总运动次数',
+    title: periodLabel.value + '运动次数',
     value: totalStats.value.count,
-    subtitle: '累计打卡',
+    subtitle: filterType.value || '全部类型',
     icon: 'TrendCharts',
     color: '#f59e0b'
   },
   {
-    title: '总运动时长',
+    title: periodLabel.value + '运动时长',
     value: totalStats.value.totalDuration,
     subtitle: '分钟',
     icon: 'Timer',
     color: '#10b981'
   },
   {
-    title: '总消耗卡路里',
+    title: periodLabel.value + '消耗卡路里',
     value: totalStats.value.totalCalories,
     subtitle: 'kcal',
     icon: 'Flame',
@@ -164,8 +172,17 @@ const statCards = computed(() => [
 
 async function loadStats() {
   try {
-    const res = await getTotalStats(store.userId)
-    totalStats.value = res.data
+    if (filterType.value || filterPeriod.value) {
+      const res = await getFilteredStats({
+        userId: store.userId,
+        type: filterType.value || undefined,
+        period: filterPeriod.value || undefined
+      })
+      totalStats.value = res.data
+    } else {
+      const res = await getTotalStats(store.userId)
+      totalStats.value = res.data
+    }
   } catch (e) {
     console.error(e)
   }
@@ -204,6 +221,11 @@ function setupObserver() {
   nextTick(() => {
     if (sentinelRef.value) observer.observe(sentinelRef.value)
   })
+}
+
+async function onFilterChange() {
+  loadRecords()
+  loadStats()
 }
 
 async function loadRecords() {
@@ -277,6 +299,9 @@ async function handleUpdate() {
 }
 
 onMounted(() => {
+  if (route.query.period === 'week' || route.query.period === 'month') {
+    filterPeriod.value = route.query.period
+  }
   loadStats()
   loadRecords()
 })

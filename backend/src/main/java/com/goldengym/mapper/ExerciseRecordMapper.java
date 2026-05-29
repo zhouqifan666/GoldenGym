@@ -3,9 +3,8 @@ package com.goldengym.mapper;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.goldengym.entity.ExerciseRecord;
 import com.goldengym.vo.StatsVO;
-import org.apache.ibatis.annotations.Mapper;
-import org.apache.ibatis.annotations.Param;
-import org.apache.ibatis.annotations.Select;
+import org.apache.ibatis.annotations.*;
+import org.apache.ibatis.jdbc.SQL;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -35,4 +34,31 @@ public interface ExerciseRecordMapper extends BaseMapper<ExerciseRecord> {
     @Select("SELECT COUNT(*) as count, COUNT(DISTINCT date) as days, IFNULL(SUM(duration),0) as totalDuration, IFNULL(SUM(calories),0) as totalCalories " +
             "FROM exercise_record WHERE user_id = #{userId}")
     StatsVO selectTotalStats(@Param("userId") Long userId);
+
+    /**
+     * 按类型和日期范围筛选统计运动数据，参数均可选
+     */
+    @SelectProvider(type = StatsProvider.class, method = "selectFilteredStats")
+    StatsVO selectFilteredStats(@Param("userId") Long userId, @Param("type") String type,
+                                @Param("startDate") LocalDate startDate, @Param("endDate") LocalDate endDate);
+
+    class StatsProvider {
+        public static String selectFilteredStats(@Param("userId") Long userId, @Param("type") String type,
+                                                  @Param("startDate") LocalDate startDate, @Param("endDate") LocalDate endDate) {
+            return new SQL() {{
+                SELECT("COUNT(*) as count, COUNT(DISTINCT date) as days, IFNULL(SUM(duration),0) as totalDuration, IFNULL(SUM(calories),0) as totalCalories");
+                FROM("exercise_record");
+                WHERE("user_id = #{userId}");
+                if (type != null && !type.isEmpty()) {
+                    WHERE("type = #{type}");
+                }
+                if (startDate != null) {
+                    WHERE("date >= #{startDate}");
+                }
+                if (endDate != null) {
+                    WHERE("date <= #{endDate}");
+                }
+            }}.toString();
+        }
+    }
 }

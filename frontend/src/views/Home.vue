@@ -75,14 +75,16 @@ const statCards = computed(() => [
     value: weekStats.value.days + '天',
     subtitle: `${weekStats.value.count}次 | ${weekStats.value.totalDuration}分钟 | ${weekStats.value.totalCalories}kcal`,
     icon: 'Calendar',
-    color: '#f59e0b'
+    color: '#f59e0b',
+    route: '/history?period=week'
   },
   {
     title: '本月运动',
     value: monthStats.value.days + '天',
     subtitle: `${monthStats.value.count}次 | ${monthStats.value.totalDuration}分钟 | ${monthStats.value.totalCalories}kcal`,
     icon: 'TrendCharts',
-    color: '#10b981'
+    color: '#10b981',
+    route: '/history?period=month'
   },
   {
     title: '活跃目标',

@@ -22,6 +22,8 @@ public interface ExerciseService {
     Result<StatsVO> getMonthStats(Long userId);
     /** 获取全部运动统计 */
     Result<StatsVO> getTotalStats(Long userId);
+    /** 按类型和周期筛选统计运动数据 */
+    Result<StatsVO> getFilteredStats(Long userId, String type, String period);
     /** 获取指定年月有运动记录的日期列表，用于日历打点 */
     Result<List<String>> getCalendarDates(Long userId, int year, int month);
     /** 获取某一天的详细运动记录 */

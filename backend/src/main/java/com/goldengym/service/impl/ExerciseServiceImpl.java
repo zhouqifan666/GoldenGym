@@ -120,6 +120,28 @@ public class ExerciseServiceImpl implements ExerciseService {
     }
 
     /**
+     * 按类型和周期筛选统计运动数据
+     * 周期筛选：week=本周（周一到周日），month=本月
+     */
+    @Override
+    public Result<StatsVO> getFilteredStats(Long userId, String type, String period) {
+        LocalDate startDate = null;
+        LocalDate endDate = null;
+        if ("week".equals(period)) {
+            LocalDate today = LocalDate.now();
+            startDate = today.with(DayOfWeek.MONDAY);
+            endDate = today.with(DayOfWeek.SUNDAY);
+        } else if ("month".equals(period)) {
+            YearMonth currentMonth = YearMonth.now();
+            startDate = currentMonth.atDay(1);
+            endDate = currentMonth.atEndOfMonth();
+        }
+        StatsVO stats = exerciseRecordMapper.selectFilteredStats(userId,
+                (type != null && !type.isEmpty()) ? type : null, startDate, endDate);
+        return Result.success(stats);
+    }
+
+    /**
      * 获取指定年月有运动记录的日期列表，格式化为yyyy-MM-dd字符串
      */
     @Override
