@@ -6,9 +6,15 @@ import com.baomidou.mybatisplus.extension.plugins.inner.PaginationInnerIntercept
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+/**
+ * MyBatis-Plus配置类，注册分页插件
+ */
 @Configuration
 public class MyBatisPlusConfig {
 
+    /**
+     * 注册MyBatis-Plus拦截器，添加MySQL分页插件
+     */
     @Bean
     public MybatisPlusInterceptor mybatisPlusInterceptor() {
         MybatisPlusInterceptor interceptor = new MybatisPlusInterceptor();

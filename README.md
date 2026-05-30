@@ -42,7 +42,7 @@ GoldenGYM 健身打卡系统
             ├── router/index.js       # 5 个路由
             ├── stores/exercise.js    # Pinia store
             ├── api/                  # Axios 封装 + 接口函数
-            ├── components/           # Navbar, StatCard, ExerciseCard, GoalCard
+            ├── components/           # Navbar, StatCard, ExerciseCard, GoalCard, LightRays, FuzzyText
             └── views/                # Home, QuickCheck, ExerciseHistory, MyGoals, Calendar
 
 启动方式
@@ -63,18 +63,19 @@ GoldenGYM 健身打卡系统
 
 API 接口
 
-  方法    	路径                                   	说明           
-  POST  	/api/exercise/record                 	新增打卡记录       
+  方法    	路径                                   	说明
+  POST  	/api/exercise/record                 	新增打卡记录
   GET   	/api/exercise/records                	分页查询记录（可筛选类型）
-  DELETE	/api/exercise/record/{id}            	删除记录         
-  GET   	/api/exercise/stats/week             	本周统计         
-  GET   	/api/exercise/stats/month            	本月统计         
-  GET   	/api/exercise/stats/total            	全部统计         
-  GET   	/api/exercise/calendar/{year}/{month}	日历有记录日期列表    
-  GET   	/api/exercise/records/{date}         	某天详细记录       
-  POST  	/api/goal/create                     	创建目标         
-  GET   	/api/goal/list                       	目标列表         
-  PUT   	/api/goal/{id}/complete              	切换完成状态       
+  PUT   	/api/exercise/record/{id}            	更新记录
+  DELETE	/api/exercise/record/{id}            	删除记录
+  GET   	/api/exercise/stats/week             	本周统计
+  GET   	/api/exercise/stats/month            	本月统计
+  GET   	/api/exercise/stats/total            	全部统计
+  GET   	/api/exercise/calendar/{year}/{month}	日历有记录日期列表
+  GET   	/api/exercise/records/{date}         	某天详细记录
+  POST  	/api/goal/create                     	创建目标
+  GET   	/api/goal/list                       	目标列表
+  PUT   	/api/goal/{id}/complete              	切换完成状态
   DELETE	/api/goal/{id}                       	删除目标         
 
 页面路由
