@@ -1,0 +1,10 @@
+node_modules/
+target/
+goldenGYM-mimo.jar
+Video_2026-05-10_110056.wmv
+.vscode/tasks.json
+package.json
+package-lock.json
+.claude/settings.local.json
+frontend/package-lock.json
+frontend/package.json
